@@ -4,9 +4,15 @@
 .vscode/
 
 # =========================
-# Android Studio
+# Android
 # =========================
 .idea/
+local.properties
+.gradle/
+.cxx/
+app/.cxx/
+*.apk
+*.aab
 
 # =========================
 # Build & Binaries
