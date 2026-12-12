@@ -64,6 +64,10 @@ desktop.ini
 .Trash-*
 *~
 *.kate-swp
+.kateproject
+.kateproject.d/
+.kateconfig
+.clangd
 
 # =========================
 # Debugging
