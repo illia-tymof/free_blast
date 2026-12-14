@@ -1,3 +1,5 @@
+#include "layout.h"
+
 #include "graphic_layer.h"
 #include <SDL.h>
 
@@ -16,20 +18,12 @@ int main([[maybe_unused]]int argc, [[maybe_unused]]char** argv)
         Graphic::Renderer renderer {};
         renderer.create(window, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
 
-        int rendererW {};
-        int rendererH {};
-        if (SDL_GetRendererOutputSize(renderer.getRenderer(), &rendererW, &rendererH) != 0)
-        {
-            SDL_LogError(SDL_LOG_CATEGORY_VIDEO, "Can't get renderer output size. SDL Error: %s", SDL_GetError());
-            rendererW = 720;
-            rendererH = 1280;
-        }
+        Layout layout {};
+        layout.updateScreenSize(renderer);
+        layout.setGuiScale(1.0f);
+        layout.updateElements();
 
-        Graphic::Viewport windowView {};
-        windowView.set(0, 0, rendererW, rendererH);
-        Graphic::Viewport gridView {};
-        gridView.set(200, 200, 250, 250);
-
+        bool rendererOnPause { false };
         SDL_Event event {};
         bool running { true };
         while (running)
@@ -44,33 +38,31 @@ int main([[maybe_unused]]int argc, [[maybe_unused]]char** argv)
                 if (window.isClosed())
                     running = false;
 
-                if (event.type == SDL_WINDOWEVENT && event.window.type == SDL_WINDOWEVENT_SIZE_CHANGED)
+                if (event.type == SDL_WINDOWEVENT && event.window.event == SDL_WINDOWEVENT_SIZE_CHANGED)
                 {
-                    if (SDL_GetRendererOutputSize(renderer.getRenderer(), &rendererW, &rendererH) != 0)
-                    {
-                        SDL_LogError(SDL_LOG_CATEGORY_VIDEO, "Can't get renderer output size. SDL Error: %s", SDL_GetError());
-                        rendererW = 720;
-                        rendererH = 1280;
-                    }
+                    layout.updateScreenSize(renderer);
+                    layout.updateElements();
                 }
+
+                if (event.type == SDL_APP_WILLENTERBACKGROUND)
+                    rendererOnPause = true;
+                else if (event.type == SDL_APP_DIDENTERFOREGROUND)
+                    rendererOnPause = false;
             }
 
-            if (window.isShown())
+            if (!rendererOnPause && window.isShown())
             {
-                /* don't give the fuck to it I tried to test viewports */
-                renderer.setViewport(windowView);
+                /* don't give the fuck to it either, I tested layout */
+                SDL_Log("Rendered");
+                const auto& el { layout.getElements() };
                 renderer.setColor(0, 0, 0);
                 renderer.clear();
-                SDL_Rect rect1 { 0, 0, 100, 100};
+                SDL_Rect rect1 { static_cast<int>(el[0].x),
+                                 static_cast<int>(el[0].y),
+                                 static_cast<int>(el[0].w),
+                                 static_cast<int>(el[0].h) };
+                SDL_Log("%d %d %d %d", rect1.x, rect1.y, rect1.w, rect1.h);
                 renderer.setColor(255, 0, 0);
-                SDL_RenderFillRect(renderer.getRenderer(), &rect1);
-                renderer.setViewport(gridView);
-                renderer.setColor(0, 255, 0);
-                SDL_RenderFillRect(renderer.getRenderer(), &rect1);
-                renderer.setViewport(windowView);
-                rect1.x = 300;
-                rect1.y = 300;
-                renderer.setColor(0, 0, 255);
                 SDL_RenderFillRect(renderer.getRenderer(), &rect1);
                 renderer.present();
             }

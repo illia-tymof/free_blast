@@ -1,9 +1,24 @@
 #ifndef LAYOUT_H
 #define LAYOUT_H
 
-#include <vector>
+#include <array>
 
-struct UiElement
+#include "ui_template_ids.h"
+
+#include "renderer.h"
+
+struct UiTemplate
+{
+    float offsetX {};
+    float offsetY {};
+    float w {};
+    float h {};
+
+    float ax {};
+    float ay {};
+};
+
+struct UiRect
 {
     float x {};
     float y {};
@@ -14,20 +29,26 @@ struct UiElement
 class Layout
 {
 public:
-    Layout(float unit, float scale);
+    Layout();
 
-    void setUiUnit(float unit);
     void setGuiScale(float scale);
-    bool updateElements(const std::vector<UiElement>& templates);
+    bool updateScreenSize(const Graphic::Renderer& renderer);
+    void updateElements();
 
     float getUiUnit() const;
     float getGuiScale() const;
-    const std::vector<UiElement>& getElements() const;
+    float getScreenW() const;
+    float getScreenH() const;
+    const std::array<UiRect, static_cast<std::size_t>(UiElements::templatesCount)>& getElements() const;
 
 private:
-    float m_uiUnit { 1 };
-    float m_guiScale { 1 };
-    std::vector<UiElement> m_elements {};
+    void setUiUnit();
+
+    float m_uiUnit { 1.0f };
+    float m_guiScale { 1.0f };
+    float m_screenW {};
+    float m_screenH {};
+    std::array<UiRect, static_cast<std::size_t>(UiElements::templatesCount)> m_elements {};
 };
 
 #endif
