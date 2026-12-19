@@ -8,6 +8,7 @@
 # =========================
 .idea/
 local.properties
+*.jks
 .gradle/
 .cxx/
 app/.cxx/
