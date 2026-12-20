@@ -3,11 +3,11 @@
 
 namespace Anchor
 {
-    static constexpr float left { 0.0f };
-    static constexpr float top { 0.0f };
-    static constexpr float center { 0.5f };
-    static constexpr float right { 1.0f };
-    static constexpr float down { 1.0f };
+    inline constexpr float left { 0.0f };
+    inline constexpr float top { 0.0f };
+    inline constexpr float center { 0.5f };
+    inline constexpr float right { 1.0f };
+    inline constexpr float down { 1.0f };
 };
 
 #endif
