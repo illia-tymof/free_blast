@@ -3,7 +3,7 @@
 
 #include <cstddef>
 
-enum class UiTemplatesList
+enum class UiTemplateId
 {
     game_grid_element,
     total_ui_elements
@@ -11,7 +11,7 @@ enum class UiTemplatesList
 
 namespace  UiElements
 {
-    inline constexpr std::size_t templatesCount { static_cast<std::size_t>(UiTemplatesList::total_ui_elements) };
+    inline constexpr std::size_t templatesCount { static_cast<std::size_t>(UiTemplateId::total_ui_elements) };
 }
 
 #endif
