@@ -6,12 +6,12 @@
 enum class UiTemplateId
 {
     game_grid_element,
-    total_ui_elements
+    count
 };
 
 namespace  UiElements
 {
-    inline constexpr std::size_t templatesCount { static_cast<std::size_t>(UiTemplateId::total_ui_elements) };
+    inline constexpr std::size_t count { static_cast<std::size_t>(UiTemplateId::count) };
 }
 
 #endif

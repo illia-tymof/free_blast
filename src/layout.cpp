@@ -38,8 +38,8 @@ bool Layout::updateScreenSize(const Graphic::Renderer& renderer)
 
 void Layout::updateElements()
 {
-    const std::array<UiTemplate, UiElements::templatesCount>& templates { UiElements::templates };
-    for (std::size_t i {}; i < UiElements::templatesCount; ++i)
+    const std::array<UiTemplate, UiElements::count>& templates { UiElements::templates };
+    for (std::size_t i {}; i < UiElements::count; ++i)
     {
         m_elements[i].x = (templates[i].ax * m_screenW) + (templates[i].offsetX * m_uiUnit * m_guiScale);
         m_elements[i].y = (templates[i].ay * m_screenH) + (templates[i].offsetY * m_uiUnit * m_guiScale);
@@ -52,4 +52,4 @@ float Layout::getUiUnit() const { return m_uiUnit; }
 float Layout::getGuiScale() const { return m_guiScale; }
 float Layout::getScreenW() const { return m_screenW; }
 float Layout::getScreenH() const { return m_screenH; }
-const std::array<UiRect, UiElements::templatesCount>& Layout::getElements() const { return m_elements; }
+const std::array<UiRect, UiElements::count>& Layout::getElements() const { return m_elements; }

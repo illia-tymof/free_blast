@@ -39,7 +39,7 @@ public:
     float getGuiScale() const;
     float getScreenW() const;
     float getScreenH() const;
-    const std::array<UiRect, static_cast<std::size_t>(UiElements::templatesCount)>& getElements() const;
+    const std::array<UiRect, static_cast<std::size_t>(UiElements::count)>& getElements() const;
 
 private:
     void setUiUnit();
@@ -48,7 +48,7 @@ private:
     float m_guiScale { 1.0f };
     float m_screenW {};
     float m_screenH {};
-    std::array<UiRect, static_cast<std::size_t>(UiElements::templatesCount)> m_elements {};
+    std::array<UiRect, static_cast<std::size_t>(UiElements::count)> m_elements {};
 };
 
 #endif
