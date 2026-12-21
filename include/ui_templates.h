@@ -10,16 +10,16 @@
 
 namespace UiElements
 {
-    inline constexpr std::array<UiTemplate, templatesCount> createRawElements()
-    {
-        std::array<UiTemplate, templatesCount> elements {};
+    inline constexpr std::array<UiTemplate, templatesCount> templates {
+        []
+        {
+            std::array<UiTemplate, templatesCount> elements {};
 
-        elements[static_cast<std::size_t>(UiTemplateId::game_grid_element)]  = { -45.0f, -45.0f, 90.0f, 90.0f, Anchor::center, Anchor::center };
+            elements[static_cast<std::size_t>(UiTemplateId::game_grid_element)]  = { -45.0f, -45.0f, 90.0f, 90.0f, Anchor::center, Anchor::center };
 
-        return elements;
-    }
-
-    inline constexpr std::array<UiTemplate, templatesCount> templates { createRawElements() };
+            return elements;
+        }()
+    };
 }
 
 #endif
