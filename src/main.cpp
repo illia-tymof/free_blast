@@ -1,11 +1,12 @@
 #include "layout.h"
+#include "tile_colors.h"
 
 #include "graphic_layer.h"
 #include <SDL.h>
 
 int main([[maybe_unused]]int argc, [[maybe_unused]]char** argv)
 {
-    Graphic::imgFlags = 0;
+    Graphic::imgFlags = IMG_INIT_PNG;
     Graphic::mixerFlags = 0;
 
     if (Graphic::init(Graphic::Init::init_sdl))
@@ -22,6 +23,9 @@ int main([[maybe_unused]]int argc, [[maybe_unused]]char** argv)
         layout.updateScreenSize(renderer);
         layout.setGuiScale(1.0f);
         layout.updateElements();
+
+        Graphic::Texture tile {};
+        tile.load(renderer, "tile.png");
 
         bool rendererOnPause { false };
         SDL_Event event {};
@@ -52,18 +56,16 @@ int main([[maybe_unused]]int argc, [[maybe_unused]]char** argv)
 
             if (!rendererOnPause && window.isShown())
             {
-                /* don't give the fuck to it either, I tested layout */
-                SDL_Log("Rendered");
-                const auto& el { layout.getElements() };
+                /* test of colors */
                 renderer.setColor(0, 0, 0);
                 renderer.clear();
-                SDL_Rect rect1 { static_cast<int>(el[0].x),
-                                 static_cast<int>(el[0].y),
-                                 static_cast<int>(el[0].w),
-                                 static_cast<int>(el[0].h) };
-                SDL_Log("%d %d %d %d", rect1.x, rect1.y, rect1.w, rect1.h);
-                renderer.setColor(255, 0, 0);
-                SDL_RenderFillRect(renderer.getRenderer(), &rect1);
+
+                for (std::size_t i {}; i < TileColor::count; ++i)
+                {
+                    const RgbColor& color { TileColor::colors[i] };
+                    tile.setColorMod(color.r, color.g, color.b);
+                    renderer.copy(tile, 0, 100 * static_cast<int>(i), 100, 100);
+                }
                 renderer.present();
             }
         }
@@ -71,7 +73,6 @@ int main([[maybe_unused]]int argc, [[maybe_unused]]char** argv)
 
     else
     {
-        SDL_Log("Cant start sdl error %s", SDL_GetError());
         SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Can't init SDL! SDL Error: %s", SDL_GetError());
     }
 
