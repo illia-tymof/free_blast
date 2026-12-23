@@ -26,7 +26,7 @@ public:
     Random& operator=(const Random&) = delete;
 
 private:
-    std::mt19937 m_mt {
+    mutable std::mt19937 m_mt {
         []
         {
             std::random_device rd {};
