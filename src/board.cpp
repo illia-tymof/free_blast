@@ -10,29 +10,36 @@ const std::array<Tile, Board::w*Board::h>& Board::get() const
 
 bool Board::canPlace(const Piece& piece, int x, int y) const
 {
-    bool canPlace { true };
+    bool allowed { true };
 
     if (x < 0 || y < 0 || (x + piece.w) > w || (y + piece.h) > h)
     {
-        canPlace = false;
+        allowed = false;
     }
 
     else
     {
-        for (int py {}; py < piece.h; ++py)
+        for (int py {}; py < Piece::shapeGridSide; ++py)
         {
-            for (int px {}; px < piece.w; ++px)
+            for (int px {}; px < Piece::shapeGridSide; ++px)
             {
-                if (piece.shape[px + (py * piece.w)] != 0 && !m_grid[(x + px) + ((y + py) * w)].isEmpty)
+                if (x + px >= w || y + py >= h)
                 {
-                    canPlace = false;
+                    continue;
+                }
+
+                if (piece.shape[px + (py * Piece::shapeGridSide)] != 0 && !m_grid[(x + px) + ((y + py) * w)].isEmpty)
+                {
+                    allowed = false;
                     break;
                 }
             }
+            if (!allowed)
+                break;
         }
     }
 
-    return canPlace;
+    return allowed;
 }
 
 bool Board::place(const Piece& piece, int x, int y)
@@ -46,11 +53,11 @@ bool Board::place(const Piece& piece, int x, int y)
 
     else
     {
-        for (int py {}; py < piece.h; ++py)
+        for (int py {}; py < Piece::shapeGridSide; ++py)
         {
-            for (int px {}; px < piece.w; ++px)
+            for (int px {}; px < Piece::shapeGridSide; ++px)
             {
-                if (piece.shape[px + (py * piece.w)] != 0)
+                if (piece.shape[px + (py * Piece::shapeGridSide)] != 0)
                 {
                     m_grid[(x + px) + ((y + py) * w)].isEmpty = false;
                     m_grid[(x + px) + ((y + py) * w)].color = piece.color;
@@ -88,7 +95,7 @@ int Board::clearLines()
         }
     }
 
-    for (int i {}; i < filledInCols.size(); ++i)
+    for (int i {}; i < static_cast<int>(filledInCols.size()); ++i)
     {
         if (filledInCols[i] == h)
         {

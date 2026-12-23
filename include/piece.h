@@ -8,6 +8,8 @@
 
 struct Piece
 {
+    inline static constexpr int shapeGridSide { 5 };
+
     std::array<std::uint8_t, 5*5> shape {};
     RgbColor color {};
     int w {};
